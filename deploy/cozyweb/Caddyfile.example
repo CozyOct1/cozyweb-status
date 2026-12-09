@@ -1,0 +1,5 @@
+# Integrate this site block in the shared Caddy configuration.
+status.cozyweb.cloud {
+    encode gzip
+    reverse_proxy uptime-kuma:3001
+}

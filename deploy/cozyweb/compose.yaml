@@ -1,0 +1,17 @@
+name: uptime-kuma
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.9
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:3001:3001
+    volumes:
+    - ${COZYWEB_STATE_DIR:-./state}/data:/app/data
+    mem_limit: 384m
+    mem_reservation: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
